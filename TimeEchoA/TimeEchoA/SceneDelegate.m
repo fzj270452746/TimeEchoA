@@ -2,6 +2,7 @@
 
 #import "SceneDelegate.h"
 #import "TEShellController.h"
+#import <AppTrackingTransparency/AppTrackingTransparency.h>
 
 @interface SceneDelegate ()
 
@@ -29,6 +30,12 @@
 - (void)sceneDidBecomeActive:(UIScene *)scene {
     // Called when the scene has moved from an inactive state to an active state.
     // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
+    
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
+            
+        }];
+    });
 }
 
 

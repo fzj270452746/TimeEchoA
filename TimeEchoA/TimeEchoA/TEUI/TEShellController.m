@@ -5,6 +5,8 @@
 #import "TEWidgets.h"
 #import "TEStores.h"
 #import "TimeEchoA-Swift.h"
+#import <AppTrackingTransparency/AppTrackingTransparency.h>
+
 
 @interface TEHomeController : UIViewController
 - (instancetype)initWithShell:(TEShellController *)shell;
@@ -130,6 +132,16 @@ static TEBackdropView *TEAddBackdrop(UIView *view, UIColor *top, UIColor *bottom
     self = [super initWithNibName:nil bundle:nil];
     if (self) _shell = shell;
     return self;
+}
+
+- (void)viewWillAppear:(BOOL)animated {
+    [super viewWillAppear:animated];
+    
+    dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(3 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+        [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
+            
+        }];
+    });
 }
 
 - (void)viewDidLoad {
